@@ -38,7 +38,9 @@ Tools like Context7 are great for looking up library docs from npm, but they don
 | `get_section`      | Extract a section by heading until the next heading of same/higher level   |
 | `list_headings`    | List all headings as a table of contents                                   |
 | `find_code_blocks` | Find fenced code blocks, optionally filter by language (e.g. typescript)   |
-| `get_frontmatter`  | Parse YAML frontmatter metadata at the start of a file                     |
+| `get_frontmatter`  | Read simple `key: value` frontmatter entries as strings                     |
+
+`get_frontmatter` is not a full YAML parser: values such as numbers and booleans are returned as strings, and lists or nested mappings are not decoded into arrays or objects.
 
 ## Quick Start
 
