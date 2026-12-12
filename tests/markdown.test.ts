@@ -144,6 +144,23 @@ describe("getSection", () => {
 });
 
 describe("listHeadings", () => {
+  it("ignores closing ATX markers without removing literal hashes", async () => {
+    const file = path.join(tmpDir, "markers.md");
+    const section = "## API Reference ##\t\n\nAPI details.";
+    await fs.writeFile(
+      file,
+      [section, "## C#", "## Release \\#", "## Hash ### notes"].join("\n"),
+    );
+
+    expect((await listHeadings(file)).map((h) => h.text)).toEqual([
+      "API Reference",
+      "C#",
+      "Release \\#",
+      "Hash ### notes",
+    ]);
+    expect(await getSection(file, "api reference")).toBe(section);
+  });
+
   it("returns all headings with level, text, line", async () => {
     const headings = await listHeadings(path.join(tmpDir, "README.md"));
     expect(headings).toContainEqual({
