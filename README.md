@@ -94,9 +94,11 @@ Add to user settings or `.vscode/mcp.json`:
 - "Search all docs in ./docs for mentions of 'authentication'"
 - "Show me the 'API Reference' section from README.md"
 - "List all headings in CONTRIBUTING.md"
-- "Find all TypeScript code blocks in the docs"
+- "Find code blocks tagged typescript in docs/setup.md"
 - "What's the frontmatter metadata in this file?"
 - "Give me the table of contents for our architecture docs"
+
+`find_code_blocks` reads one file at a time. Use unindented triple-backtick fences with no language tag or a tag made of letters, digits, or underscores immediately after the opening fence, such as `typescript`. The filter matches the tag case-insensitively, so `typescript` matches `TypeScript` but not `ts`. Omit the filter to include both tags and untagged blocks.
 
 ## Agent Plugins
 
