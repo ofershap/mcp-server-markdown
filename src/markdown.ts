@@ -94,7 +94,7 @@ function parseHeadings(lines: string[]): Heading[] {
     if (match?.[1] && match[2]) {
       headings.push({
         level: match[1].length,
-        text: match[2].trim(),
+        text: match[2].replace(/(?:^|[ \t])#+[ \t]*$/, "").trim(),
         line: i + 1,
       });
     }
